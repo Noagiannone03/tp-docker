@@ -1,0 +1,27 @@
+name: CI React
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  react-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: test -s dist/index.html
+      - uses: actions/upload-artifact@v6
+        with:
+          name: react-dist
+          path: dist/
+          if-no-files-found: error
